@@ -1,5 +1,6 @@
 // Home page methods timeline (ARIA tabs) that plays on its own.
-// - Every STEP_MS the next year is shown, and the line runs on to the next dot.
+// - Every STEP_MS the next year crossfades in (CSS in site.css) while the line
+//   on the track runs on to the next dot.
 // - Pointing at a year selects it; the timeline waits while the pointer or the
 //   keyboard focus is on it, and plays on when they leave.
 // - Clicking, tapping or using the keyboard on a year stops it; the Play/Pause
@@ -7,7 +8,7 @@
 // - It plays only while on screen, and does not start by itself for visitors
 //   whose device asks for reduced motion.
 (function () {
-  var STEP_MS = 4500;
+  var STEP_MS = 3000;
   var HOVER_MS = 120; // the pointer must rest this long on a year to select it
 
   var root = document.querySelector('[data-tl]');
@@ -58,6 +59,7 @@
 
   function schedule() {
     clearTimeout(timer);
+    root.classList.toggle('is-playing', playing());
     if (!playing()) {
       setLine(current, false);
       return;
